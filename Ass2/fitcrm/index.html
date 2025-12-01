@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitCRM - Fitness Client Management System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">FitCRM</h1>
+            <nav class="nav">
+                <button class="nav-btn active" data-page="form">New Client</button>
+                <button class="nav-btn" data-page="list">Client List</button>
+                <button class="nav-btn" data-page="calendar">Calendar</button>
+                <button class="nav-btn" data-page="dashboard">Dashboard</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Page 1: New Client Form -->
+        <section id="form-page" class="page active">
+            <div class="container">
+                <h2>Add New Client</h2>
+                <form id="client-form" class="form">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fitness-goal">Fitness Goal *</label>
+                        <select id="fitness-goal" name="fitnessGoal" required>
+                            <option value="">Select a goal</option>
+                            <option value="weight-loss">Weight Loss</option>
+                            <option value="muscle-gain">Muscle Gain</option>
+                            <option value="strength">Strength Training</option>
+                            <option value="endurance">Endurance</option>
+                            <option value="flexibility">Flexibility</option>
+                            <option value="general-fitness">General Fitness</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="membership-start">Membership Start Date *</label>
+                        <input type="date" id="membership-start" name="membershipStart" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="training-history">Training History</label>
+                        <textarea id="training-history" name="trainingHistory" rows="4" placeholder="Previous training experience, injuries, preferences..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profile-photo">Profile Photo</label>
+                        <input type="file" id="profile-photo" name="profilePhoto" accept="image/*">
+                        <div id="photo-preview" class="photo-preview"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Initial Notes</label>
+                        <textarea id="notes" name="notes" rows="3" placeholder="Private notes about the client..."></textarea>
+                    </div>
+
+                    <input type="hidden" id="client-id" name="clientId">
+                    <button type="submit" class="btn btn-primary" id="submit-btn">Add Client</button>
+                    <button type="button" class="btn btn-secondary" id="cancel-edit-btn" style="display: none;">Cancel Edit</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Page 2: Client List View -->
+        <section id="list-page" class="page">
+            <div class="container">
+                <div class="list-header">
+                    <h2>Client List</h2>
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Search clients by name...">
+                        <button class="btn btn-icon" id="search-btn">🔍</button>
+                    </div>
+                </div>
+
+                <div id="clients-container" class="clients-grid">
+                    <!-- Client cards will be dynamically inserted here -->
+                </div>
+
+                <div id="no-clients" class="empty-state" style="display: none;">
+                    <p>No clients found. Add your first client using the "New Client" form.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 3: Client Detail View -->
+        <section id="detail-page" class="page">
+            <div class="container">
+                <button class="btn btn-secondary" id="back-to-list">← Back to List</button>
+                <div id="client-detail-container">
+                    <!-- Client details will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar Page -->
+        <section id="calendar-page" class="page">
+            <div class="container">
+                <h2>Training Session Calendar</h2>
+                <div class="calendar-controls">
+                    <button class="btn btn-secondary" id="prev-month">← Previous</button>
+                    <h3 id="current-month-year"></h3>
+                    <button class="btn btn-secondary" id="next-month">Next →</button>
+                </div>
+                <div id="calendar-container" class="calendar-grid"></div>
+                <div class="calendar-legend">
+                    <span class="legend-item"><span class="legend-color session-scheduled"></span> Scheduled Session</span>
+                    <span class="legend-item"><span class="legend-color session-completed"></span> Completed Session</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Page -->
+        <section id="dashboard-page" class="page">
+            <div class="container">
+                <h2>Dashboard</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <h3 id="total-clients">0</h3>
+                        <p>Total Clients</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="upcoming-sessions">0</h3>
+                        <p>Upcoming Sessions</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="active-goals">0</h3>
+                        <p>Active Goals</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="recent-activities">0</h3>
+                        <p>Recent Activities</p>
+                    </div>
+                </div>
+                <div class="dashboard-charts">
+                    <div class="chart-card">
+                        <h3>Fitness Goals Distribution</h3>
+                        <canvas id="goals-chart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Recent Workout Sessions</h3>
+                        <canvas id="workouts-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Confirmations -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <p id="modal-message"></p>
+            <div class="modal-actions">
+                <button class="btn btn-primary" id="modal-confirm">Confirm</button>
+                <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+
